@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ voiture.marque }} {{ voiture.modele }}{% endblock %}
+
+{% block body %}
+    <a href="{{ path('app_vente') }}" class="btn btn-outline-secondary mb-4">&larr; Retour aux voitures</a>
+
+    <div class="row">
+        <div class="col-lg-7 mb-4">
+            <img src="{{ asset('uploads/voitures/' ~ voiture.imageCouverture) }}" class="img-fluid rounded img-voiture" alt="{{ voiture.marque }} {{ voiture.modele }}">
+        </div>
+
+        <div class="col-lg-5">
+            <h1>{{ voiture.marque }} {{ voiture.modele }}</h1>
+            <p class="fs-3 fw-bold">{{ voiture.prix|number_format(0, ',', ' ') }} €</p>
+
+            <table class="table">
+                <tr><th>Kilométrage</th><td>{{ voiture.km|number_format(0, ',', ' ') }} km</td></tr>
+                <tr><th>Année</th><td>{{ voiture.anneeMiseEnCirculation }}</td></tr>
+                <tr><th>Propriétaire(s)</th><td>{{ voiture.nbProprietaires }}</td></tr>
+                <tr><th>Cylindrée</th><td>{{ voiture.cylindree }} cm³</td></tr>
+                <tr><th>Puissance</th><td>{{ voiture.puissance }} ch</td></tr>
+                <tr><th>Carburant</th><td>{{ voiture.carburant }}</td></tr>
+                <tr><th>Transmission</th><td>{{ voiture.transmission }}</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <h2 class="mt-4">Description</h2>
+    <p>{{ voiture.description|nl2br }}</p>
+
+    {% if voiture.options %}
+        <h2 class="mt-4">Options</h2>
+        <p>{{ voiture.options|nl2br }}</p>
+    {% endif %}
+
+    <h2 class="mt-4">Galerie</h2>
+    <div class="row">
+        {% for image in voiture.images %}
+            <div class="col-6 col-md-4 mb-4">
+                <a href="{{ asset('uploads/voitures/' ~ image.url) }}" target="_blank">
+                    <img src="{{ asset('uploads/voitures/' ~ image.url) }}" class="img-fluid rounded" alt="{{ image.legende }}">
+                </a>
+                {% if image.legende %}
+                    <p class="text-muted small mt-1">{{ image.legende }}</p>
+                {% endif %}
+            </div>
+        {% else %}
+            <p>Aucune image dans la galerie.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
