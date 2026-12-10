@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Page introuvable{% endblock %}
+
+{% block body %}
+    <div class="text-center py-5">
+        <h1 class="display-1 fw-bold">404</h1>
+        <h2 class="mb-4">Oups, cette page n'existe pas.</h2>
+        <p class="mb-4">La voiture ou la page que vous cherchez a peut-être été vendue, ou l'adresse contient une erreur.</p>
+
+        <a href="{{ path('app_home') }}" class="btn btn-dark">Retour à l'accueil</a>
+        <a href="{{ path('app_vente') }}" class="btn btn-outline-dark">Voir nos voitures</a>
+    </div>
+{% endblock %}

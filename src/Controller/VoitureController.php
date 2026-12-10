@@ -7,6 +7,13 @@ use App\Repository\VoitureRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Form\VoitureType;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Component\HttpFoundation\File\Exception\FileException;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\String\Slugger\SluggerInterface;
+use App\Entity\Image;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 final class VoitureController extends AbstractController
 {
@@ -26,5 +33,57 @@ final class VoitureController extends AbstractController
         return $this->render('voiture/show.html.twig', [
             'voiture' => $voiture,
         ]);
+    }
+
+    #[Route('/vente/nouvelle', name: 'app_voiture_new')]
+    public function new(Request $request, EntityManagerInterface $manager, SluggerInterface $slugger): Response
+    {
+        $voiture = new Voiture();
+        $form = $this->createForm(VoitureType::class, $voiture);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            try {
+                // 1. L'image de couverture
+                $couverture = $form->get('imageCouverture')->getData();
+                $voiture->setImageCouverture($this->uploaderImage($couverture, $slugger));
+
+                // 2. Les images de la galerie (une par une)
+                $fichiersGalerie = $form->get('galerie')->getData();
+
+                foreach ($fichiersGalerie as $fichierGalerie) {
+                    $image = new Image();
+                    $image->setUrl($this->uploaderImage($fichierGalerie, $slugger));
+                    $voiture->addImage($image);
+                    $manager->persist($image);
+                }
+            } catch (FileException $e) {
+                $this->addFlash('danger', "Une image n'a pas pu être enregistrée.");
+                return $this->redirectToRoute('app_voiture_new');
+            }
+
+            // 3. On enregistre la voiture
+            $manager->persist($voiture);
+            $manager->flush();
+
+            $this->addFlash('success', "La voiture {$voiture->getMarque()} {$voiture->getModele()} a bien été ajoutée.");
+
+            return $this->redirectToRoute('app_voiture_show', ['id' => $voiture->getId()]);
+        }
+
+        return $this->render('voiture/new.html.twig', [
+            'form' => $form,
+        ]);
+    }
+
+    private function uploaderImage(UploadedFile $fichier, SluggerInterface $slugger): string
+    {
+        $nomOriginal = pathinfo($fichier->getClientOriginalName(), PATHINFO_FILENAME);
+        $nomPropre = $slugger->slug($nomOriginal)->lower();
+        $nouveauNom = $nomPropre . '-' . uniqid() . '.' . $fichier->guessExtension();
+
+        $fichier->move($this->getParameter('voitures_directory'), $nouveauNom);
+
+        return $nouveauNom;
     }
 }

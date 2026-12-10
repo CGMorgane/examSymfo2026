@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Une erreur est survenue{% endblock %}
+
+{% block body %}
+    <div class="text-center py-5">
+        <h1 class="display-4 fw-bold">Une erreur est survenue</h1>
+        <p class="mb-4">Nous sommes désolés, un problème technique empêche d'afficher cette page. Réessayez dans quelques instants.</p>
+
+        <a href="{{ path('app_home') }}" class="btn btn-dark">Retour à l'accueil</a>
+    </div>
+{% endblock %}
