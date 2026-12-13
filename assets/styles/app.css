@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Bruno+Ace&display=swap');
+
 body {
     background-color: white;
 }
@@ -6,4 +8,30 @@ body {
     width: 100%;
     aspect-ratio: 16/9;
     object-fit: cover;
+}
+
+body.accueil{
+    min-height: 100vh;
+    background-image: url('../images/fondHome.jpg');
+    background-size: cover;
+    background-position: top;
+    background-repeat: no-repeat;
+    background-color: #1a1f24;
+    color: white;
+    text-align: center;
+}
+body.accueil h1{
+    font-family: 'Bruno Ace', cursive;
+    font-size: clamp(2rem, 5vw, 4rem);
+    margin-top: 20px;
+}
+
+body.accueil .texte{
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    padding: 20px;
+    border-radius: 10px;
+    display: inline-block;
+    max-width: 800px;
+    margin-top: 20px;
+    color: rgb(207, 207, 207);
 }

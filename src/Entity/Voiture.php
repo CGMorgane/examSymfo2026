@@ -12,6 +12,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity(repositoryClass: VoitureRepository::class)]
 class Voiture
 {
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -76,21 +77,40 @@ class Voiture
     #[ORM\OneToMany(targetEntity: Image::class, mappedBy: 'voiture', orphanRemoval: true)]
     private Collection $images;
 
+    /**
+     * Initialise la collection vide des images de la galerie
+     */
     public function __construct()
     {
         $this->images = new ArrayCollection();
     }
 
+    /**
+     * Undocumented function
+     *
+     * @return integer|null
+     */
     public function getId(): ?int
     {
         return $this->id;
     }
 
+    /**
+     * Renvoie la marque de la voiture
+     *
+     * @return string|null
+     */
     public function getMarque(): ?string
     {
         return $this->marque;
     }
 
+    /**
+     * Modifie la marque de la voiture
+     *
+     * @param string $marque
+     * @return static
+     */
     public function setMarque(string $marque): static
     {
         $this->marque = $marque;
@@ -250,6 +270,12 @@ class Voiture
         return $this->images;
     }
 
+    /**
+     * Ajoute une image à la galerie et la relie à cette voiture
+     *
+     * @param Image $image
+     * @return static
+     */
     public function addImage(Image $image): static
     {
         if (!$this->images->contains($image)) {

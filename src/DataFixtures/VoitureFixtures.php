@@ -9,6 +9,12 @@ use App\Entity\Image;
 
 class VoitureFixtures extends Fixture
 {
+    /**
+     * Remplit la base avec 6 voitures de test et 3 images de galerie pour chacune
+     *
+     * @param ObjectManager $manager
+     * @return void
+     */
     public function load(ObjectManager $manager): void
     {
         $fichiers = ['audi-a3', 'bmw-serie1', 'peugeot-308', 'vw-golf', 'renault-clio', 'toyota-yaris'];

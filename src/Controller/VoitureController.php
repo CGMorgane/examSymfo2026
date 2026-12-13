@@ -17,6 +17,12 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 final class VoitureController extends AbstractController
 {
+    /**
+     * Affiche la liste des voitures à vendre
+     *
+     * @param VoitureRepository $voitureRepository
+     * @return Response
+     */
     #[Route('/vente', name: 'app_vente')]
     public function index(VoitureRepository $voitureRepository): Response
     {
@@ -26,7 +32,13 @@ final class VoitureController extends AbstractController
             'voitures' => $voitures,
         ]);
     }
-
+    /**
+     * Affiche les détails d'une voiture avec sa galerie
+     * La voiture est automatiquement récupérée grâce à l'id du l'URL
+     *
+     * @param Voiture $voiture
+     * @return Response
+     */
     #[Route('/vente/{id}', name: 'app_voiture_show', requirements: ['id' => '\d+'])]
     public function show(Voiture $voiture): Response
     {
@@ -35,6 +47,15 @@ final class VoitureController extends AbstractController
         ]);
     }
 
+    /**
+     * Affiche et traite le formulaire d'ajout d'une voiture.
+     * Enregistre l'image de couverture, les images de la galerie ouis la voiture.
+     *
+     * @param Request $request
+     * @param EntityManagerInterface $manager
+     * @param SluggerInterface $slugger
+     * @return Response
+     */
     #[Route('/vente/nouvelle', name: 'app_voiture_new')]
     public function new(Request $request, EntityManagerInterface $manager, SluggerInterface $slugger): Response
     {
@@ -76,6 +97,14 @@ final class VoitureController extends AbstractController
         ]);
     }
 
+    /**
+     * Enregistre une image envoyée dans public/uploads/voitures
+     * avec nom propre unique
+     *
+     * @param UploadedFile $fichier
+     * @param SluggerInterface $slugger
+     * @return string
+     */
     private function uploaderImage(UploadedFile $fichier, SluggerInterface $slugger): string
     {
         $nomOriginal = pathinfo($fichier->getClientOriginalName(), PATHINFO_FILENAME);

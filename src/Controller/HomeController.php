@@ -8,6 +8,11 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class HomeController extends AbstractController
 {
+    /**
+     * Affiche la page d'accueil du garage
+     *
+     * @return Response
+     */
     #[Route('/', name: 'app_home')]
     public function index(): Response
     {

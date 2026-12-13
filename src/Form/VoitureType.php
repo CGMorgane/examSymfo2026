@@ -17,6 +17,13 @@ use Symfony\Component\Validator\Constraints\All;
 
 class VoitureType extends AbstractType
 {
+    /**
+     * Construit les champs du formulaire d'ajout d'une voiture
+     *
+     * @param FormBuilderInterface $builder
+     * @param array $options
+     * @return void
+     */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -81,6 +88,12 @@ class VoitureType extends AbstractType
         ;
     }
 
+    /**
+     * Lie le formulaire à l'entité Voiture
+     *
+     * @param OptionsResolver $resolver
+     * @return void
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
