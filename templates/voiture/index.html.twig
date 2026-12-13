@@ -2,27 +2,27 @@
 
 {% block title %}Vente - nos voitures{% endblock %}
 
+
 {% block body %}
     <h1 class="mb-4">Nos voitures en vente</h1>
 
-    <div class="row">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
         {% for voiture in voitures %}
-            <div class="col-md-4 mb-4">
+            <div class="col">
                 <div class="card h-100">
-                    <img src= "{{ asset('uploads/voitures/' ~ voiture.imageCouverture) }}" class="card-img-top img-voiture" alt="{{ voiture.marque }} {{ voiture.modele }}">
-                    <div class="card-body">
-                        <h5 class="card-title">{{ voiture.marque }} {{ voiture.modele }}</h5>
+                    <img src="{{ asset('uploads/voitures/' ~ voiture.imageCouverture) }}" class="card-img-top img-voiture" alt="{{ voiture.marque }} {{ voiture.modele }}">
+                    <div class="card-body d-flex flex-column">
+                        <h2 class="card-title h5">{{ voiture.marque }} {{ voiture.modele }}</h2>
                         <p class="card-text">
                             {{ voiture.km|number_format(0, ',', ' ') }} km<br>
                             <strong>{{ voiture.prix|number_format(0, ',', ' ') }} €</strong>
                         </p>
-                        <a href="{{ path('app_voiture_show', {'id': voiture.id}) }}" class="btn btn-dark">Voir la voiture</a>
-                        
+                        <a href="{{ path('app_voiture_show', {'id': voiture.id}) }}" class="btn btn-dark mt-auto">Voir la voiture</a>
                     </div>
                 </div>
             </div>
         {% else %}
-            <p>Aucune voiture disponible pour le moment.</p>
+            <p>Aucune voiture en vente pour le moment.</p>
         {% endfor %}
     </div>
 {% endblock %}
